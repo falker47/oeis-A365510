@@ -1,0 +1,7 @@
+A365510, n = 0..1000
+  sistema e termini pubblicati, n = 1..14: uguali
+  sistema e forma chiusa: uguali
+  sistema e ricorrenza: uguali
+  sistema e somma su A004148: uguali
+  da a(15): 4346226, 14447993, 48245641, 161758744, 544337525
+ESITO: tutto torna

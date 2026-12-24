@@ -1,0 +1,7 @@
+0((00)[0(00)]) 4 stati, n = 0..60: uguale alla formula
+0((00)[(00)0]) 4 stati, n = 0..60: uguale alla formula
+0((0[0(00)])0) 6 stati, n = 0..60: uguale alla formula
+0((0[(00)0])0) 6 stati, n = 0..60: uguale alla formula
+(00)(0[0(00)]) 4 stati, n = 0..60: uguale alla formula
+(00)(0[(00)0]) 4 stati, n = 0..60: uguale alla formula
+ESITO: tutto torna

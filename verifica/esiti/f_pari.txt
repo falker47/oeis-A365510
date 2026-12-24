@@ -1,0 +1,35 @@
+Prova di a365510.gp del 23/12/2026 su https://pari.math.u-bordeaux.fr/gpwasm.html (PARI/GP 2.19.1, 32 bit), copiata dalla pagina.
+H e' l'impronta: la stessa funzione e' in e_bfile.py e da' gli stessi numeri sul b-file (vedi e_bfile.txt).
+
+? seq(n) = Vec((1 - 3*x + x^2 - sqrt((1 - 5*x + 5*x^2)*(1 - x + x^2) + O(x^(n+3))))/(2*x^2));
+H(v)=my(h=0); for(i=1, #v, h=(h*1000003+v[i])%(2^127-1)); h;
+[seq(1), seq(2), seq(5), type(seq(5)[5])]
+seq(28)
+v=seq(30); [#v, H(v)]
+v=seq(100); [#v, H(v)]
+t=getabstime(); v=seq(1000); [#v, H(v), v[1000]%10^6, getabstime()-t]
+version()
+%3 = [[1], [1, 2], [1, 2, 5, 14, 41], "t_INT"]
+%4 = [1, 2, 5, 14, 41, 123, 376, 1168, 3678, 11716, 37688, 122261, 399533, 1314023, 4346226, 14447993, 48245641, 161758744, 544337525, 1837867537, 6224136736, 21137441197, 71967555955, 245610028734, 840047760601, 2879003326838, 9885519913841, 34003296423370]
+%5 = [30, 59095474232566817477894066909157022886]
+%6 = [100, 2556342044305072978302243281081571616]
+%7 = [1000, 138546053218413397468817990462979030431, 173528, 241]
+%8 = [2, 19, 1, 31357, "780bfb18cf"]
+
+L'ultimo numero di %7 sono i millisecondi: 1000 termini in un quarto di secondo.
+
+Seconda prova, 23/12/2026 ore 22:18, su https://sagecell.sagemath.org (PARI/GP 2.17.3), stesso programma:
+
+? seq(28)
+? v=seq(1000); [#v, H(v)]
+? version()
+[1, 2, 5, 14, 41, 123, 376, 1168, 3678, 11716, 37688, 122261, 399533, 1314023, 4346226, 14447993, 48245641, 161758744, 544337525, 1837867537, 6224136736, 21137441197, 71967555955, 245610028734, 840047760601, 2879003326838, 9885519913841, 34003296423370]
+[1000, 138546053218413397468817990462979030431]
+[2, 17, 3]
+
+Terza prova, 23/12/2026 ore 22:38, su un PC con la libreria cypari (PARI 2.15.4), stesso programma.
+Tutti i termini sono uguali a quelli della ricorrenza scritta in ESITO.md.
+
+memoria di base (8 MB): seq(1000) 0,05 s; seq(2000) 0,26 s; seq(2500) 0,45 s; seq(3000) si ferma con «the PARI stack overflows»
+memoria 512 MB: seq(5000) 4,25 s
+memoria 1000 MB: seq(10000) 35,22 s
